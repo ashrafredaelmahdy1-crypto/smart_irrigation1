@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مزرعة الأمل - الفهرس</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: #2C3E50;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #2E7D32;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-right: 4px solid #4CAF50;
+            padding-right: 15px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.05), rgba(0, 188, 212, 0.05));
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #E8E8E8;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            border-color: #4CAF50;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .card h3 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .card a:hover {
+            color: #2E7D32;
+        }
+        
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .feature-item {
+            padding: 15px;
+            background: #F8FAF7;
+            border-right: 3px solid #4CAF50;
+            border-radius: 8px;
+        }
+        
+        .feature-item h4 {
+            color: #2E7D32;
+            margin-bottom: 5px;
+        }
+        
+        .feature-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #E8E8E8;
+            color: #2C3E50;
+        }
+        
+        .btn-secondary:hover {
+            background: #D0D0D0;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .code-block {
+            background: #2C3E50;
+            color: #81C784;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: #F8FAF7;
+            padding: 12px;
+            text-align: right;
+            color: #2E7D32;
+            font-weight: 600;
+            border-bottom: 2px solid #4CAF50;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #E8E8E8;
+        }
+        
+        tr:hover {
+            background: #F8FAF7;
+        }
+        
+        .footer {
+            background: #F8FAF7;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #E8E8E8;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <div class="header">
+            <h1>🌾 مزرعة الأمل</h1>
+            <p>نظام إدارة مياه الري الذكي - فهرس المشروع</p>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="content">
+            <!-- الإحصائيات -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">صفحات رئيسية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2500+</div>
+                    <div class="stat-label">سطر CSS</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">سطر JavaScript</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">استجابي RTL</div>
+                </div>
+            </div>
+            
+            <!-- الصفحات الرئيسية -->
+            <div class="section">
+                <h2>📄 الصفحات الرئيسية</h2>
+                <div class="grid">
+                    <div class="card" onclick="window.location.href='index.html'">
+                        <div class="card-icon">🔐</div>
+                        <h3>تسجيل الدخول</h3>
+                        <p>صفحة تسجيل الدخول الآمنة مع رسومات متحركة وخيارات متقدمة</p>
+                        <a href="index.html">افتح الصفحة →</a>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='dashboard.html'">
+                        <div class="card-icon">📊</div>
+                        <h3>لوحة التحكم</h3>
+                        <p>لوحة التحكم الرئيسية مع معلومات شاملة عن المزرعة والقطع</p>
+                        <a href="dashboard.html">افتح الصفحة →</a>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='fertilizers.html'">
+                        <div class="card-icon">🧪</div>
+                        <h3>إدارة الأسمدة</h3>
+                        <p>جدول زمني وسجل كامل لعمليات التسميد مع البحث المتقدم</p>
+                        <a href="fertilizers.html">افتح الصفحة →</a>
+                    </div>
+                    
+                    <div class="card" onclick="window.location.href='plot.html'">
+                        <div class="card-icon">🌱</div>
+                        <h3>إدارة القطعة</h3>
+                        <p>تحكم متقدم بقطعة واحدة مع رسوم بيانية وتنبؤات</p>
+                        <a href="plot.html">افتح الصفحة →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الملفات الداعمة -->
+            <div class="section">
+                <h2>🛠️ الملفات الداعمة</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الملف</th>
+                            <th>النوع</th>
+                            <th>الوصف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>styles.css</strong></td>
+                            <td>🎨 CSS</td>
+                            <td>جميع الأنماط والتصاميس (2500+ سطر)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>script.js</strong></td>
+                            <td>⚙️ JavaScript</td>
+                            <td>الوظائف التفاعلية والمنطق (500+ سطر)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>README.md</strong></td>
+                            <td>📖 توثيق</td>
+                            <td>التوثيق الكامل للمشروع</td>
+                        </tr>
+                        <tr>
+                            <td><strong>QUICKSTART.md</strong></td>
+                            <td>📖 توثيق</td>
+                            <td>دليل البدء السريع</td>
+                        </tr>
+                        <tr>
+                            <td><strong>package.json</strong></td>
+                            <td>📦 إعدادات</td>
+                            <td>معلومات المشروع والمتطلبات</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- المميزات الرئيسية -->
+            <div class="section">
+                <h2>✨ المميزات الرئيسية</h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <h4>🌐 واجهة عربية كاملة</h4>
+                        <p>RTL كامل وتصميم حديث ومحترف</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📱 استجابة تامة</h4>
+                        <p>يعمل بكفاءة على الهاتف والجهاز اللوحي والكمبيوتر</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🎨 تصميم جميل</h4>
+                        <p>ألوان متناسقة ورسوم متحركة احترافية</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📊 رسوم بيانية</h4>
+                        <p>استخدام Chart.js للمخططات التفاعلية</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>💾 تخزين محلي</h4>
+                        <p>حفظ البيانات في localStorage</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚡ أداء عالي</h4>
+                        <p>تحميل سريع وتفاعل فوري</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- التكنولوجيات المستخدمة -->
+            <div class="section">
+                <h2>🔧 التكنولوجيات المستخدمة</h2>
+                <div class="tech-icons">
+                    <div class="tech-icon" title="HTML5">📄</div>
+                    <div class="tech-icon" title="CSS3">🎨</div>
+                    <div class="tech-icon" title="JavaScript">⚡</div>
+                    <div class="tech-icon" title="Chart.js">📊</div>
+                    <div class="tech-icon" title="Font Awesome">⭐</div>
+                    <div class="tech-icon" title="Responsive Design">📱</div>
+                </div>
+            </div>
+            
+            <!-- الإحصائيات التفصيلية -->
+            <div class="section">
+                <h2>📈 إحصائيات المشروع</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المقياس</th>
+                            <th>القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>عدد الملفات HTML</td>
+                            <td>4 ملفات رئيسية + 2 إضافية</td>
+                        </tr>
+                        <tr>
+                            <td>عدد أسطر CSS</td>
+                            <td>2500+ سطر</td>
+                        </tr>
+                        <tr>
+                            <td>عدد أسطر JavaScript</td>
+                            <td>500+ سطر</td>
+                        </tr>
+                        <tr>
+                            <td>عدد الصور/الأيقونات</td>
+                            <td>Font Awesome CDN</td>
+                        </tr>
+                        <tr>
+                            <td>دعم اللغات</td>
+                            <td>العربية (RTL)</td>
+                        </tr>
+                        <tr>
+                            <td>عرض الشاشة الأدنى</td>
+                            <td>320px (جوال قديم)</td>
+                        </tr>
+                        <tr>
+                            <td>عدد الصفحات</td>
+                            <td>6 صفحات (4 رئيسية + 2 معلومات)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- خطوات البدء -->
+            <div class="section">
+                <h2>🚀 خطوات البدء السريعة</h2>
+                <p style="margin-bottom: 15px;">اختر طريقة للبدء:</p>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                        🚀 ابدأ الآن
+                    </button>
+                    <button class="btn btn-primary" onclick="window.location.href='start.html'">
+                        ℹ️ معلومات البدء
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='README.md'">
+                        📖 قراءة التوثيق
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='QUICKSTART.md'">
+                        ⚡ دليل سريع
+                    </button>
+                </div>
+            </div>
+            
+            <!-- نصائح مفيدة -->
+            <div class="section">
+                <h2>💡 نصائح مفيدة</h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <h4>🔐 الأمان</h4>
+                        <p>استخدم كلمات مرور قوية في النسخة الإنتاجية</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🌐 التصفح</h4>
+                        <p>استخدم Chrome أو Firefox لأفضل أداء</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📱 الهاتف</h4>
+                        <p>التصميم محسّن تماماً للأجهزة المحمولة</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🔍 البحث</h4>
+                        <p>استخدم البحث في صفحة الأسمدة للعثور على البيانات</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>⚡ الأداء</h4>
+                        <p>الموقع يحمل بسرعة حتى على الاتصالات البطيئة</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🎯 التنقل</h4>
+                        <p>استخدم الشريط الجانبي للتنقل السهل</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- أسئلة شائعة -->
+            <div class="section">
+                <h2>❓ أسئلة شائعة</h2>
+                <div style="padding: 20px; background: #F8FAF7; border-radius: 8px;">
+                    <p><strong>س: هل يحتاج إلى إنترنت؟</strong></p>
+                    <p style="margin-bottom: 15px; color: #666;">ج: الموقع يعمل بدون إنترنت لكن بعض الأيقونات قد لا تظهر</p>
+                    
+                    <p><strong>س: هل يمكن الوصول من الهاتف؟</strong></p>
+                    <p style="margin-bottom: 15px; color: #666;">ج: نعم، التصميم استجابي 100%</p>
+                    
+                    <p><strong>س: هل البيانات حقيقية؟</strong></p>
+                    <p style="margin-bottom: 15px; color: #666;">ج: لا، البيانات عينة للتجربة فقط</p>
+                    
+                    <p><strong>س: كيف أضيف قاعدة بيانات؟</strong></p>
+                    <p style="color: #666;">ج: اقرأ README.md لتعليمات التكامل مع قاعدة بيانات حقيقية</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الصفحة السفلية -->
+        <div class="footer">
+            <p>🌾 <strong>مزرعة الأمل</strong> - نظام إدارة مياه الري الذكي</p>
+            <p>مستقبل الزراعة يبدأ بقطرة ماء | SMART ECO</p>
+            <div class="tech-icons">
+                <div class="tech-icon" title="HTML5">📄</div>
+                <div class="tech-icon" title="CSS3">🎨</div>
+                <div class="tech-icon" title="JavaScript">⚡</div>
+                <div class="tech-icon" title="Responsive">📱</div>
+                <div class="tech-icon" title="RTL Arabic">🌐</div>
+            </div>
+            <p style="margin-top: 20px; font-size: 12px;">الإصدار 1.0.0 | يناير 2026 | جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+</body>
+</html>

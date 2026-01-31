@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Disable DEBUG</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;text-align:center;padding:40px}</style>
+</head>
+<body>
+  <h2>تعطيل DEBUG</h2>
+  <p>ستتم إعادة التوجيه إلى الصفحة الرئيسية بعد التعطيل.</p>
+  <script>
+    try {
+      localStorage.setItem('DEBUG','false');
+      console.info('DEBUG set to false');
+    } catch(e) {
+      console.error(e);
+    }
+    setTimeout(() => { window.location.href = 'index.html'; }, 700);
+  </script>
+</body>
+</html>

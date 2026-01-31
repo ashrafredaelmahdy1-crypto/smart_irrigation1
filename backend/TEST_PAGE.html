@@ -1,0 +1,216 @@
+// ============================================
+// HTML Example - Integration with Frontend
+// ============================================
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار النظام</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #4CAF50;
+            color: white;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button.danger {
+            background: #f44336;
+        }
+        button.danger:hover {
+            background: #da190b;
+        }
+        .status-display {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .status-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        h1 {
+            color: #4CAF50;
+        }
+        h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 نظام إدارة الري الذكي - لوحة التحكم</h1>
+        
+        <!-- LOGIN SECTION -->
+        <h2>تسجيل الدخول</h2>
+        <input type="text" id="username" placeholder="اسم المستخدم" value="admin">
+        <input type="password" id="password" placeholder="كلمة المرور" value="123456789">
+        <button onclick="handleLogin()">دخول</button>
+        <button class="danger" onclick="handleLogout()">خروج</button>
+        
+        <!-- STATUS DISPLAY -->
+        <h2>الحالة الحالية</h2>
+        <div class="status-display" id="statusDisplay">
+            <div class="status-item">الحالة: غير متصل</div>
+        </div>
+        
+        <!-- SENSOR DATA -->
+        <h2>بيانات الحساسات</h2>
+        <div class="button-group">
+            <button onclick="handleGetSensors()">جلب البيانات</button>
+            <button onclick="handleSimulateESP32()">محاكاة ESP32</button>
+        </div>
+        <div class="status-display" id="sensorDisplay">
+            <div class="status-item">رطوبة التربة: --</div>
+            <div class="status-item">حساس المطر: --</div>
+        </div>
+        
+        <!-- DEVICE CONTROL -->
+        <h2>التحكم بالأجهزة</h2>
+        <div class="button-group">
+            <button id="pumpBtn" onclick="handlePumpControl()">تشغيل المضخة</button>
+            <button id="motorBtn" onclick="handleMotorControl()">تشغيل المواتير</button>
+        </div>
+    </div>
+
+    <script src="frontEnd_Integration.js"></script>
+    <script>
+        // ============================================
+        // UI Event Handlers
+        // ============================================
+        
+        async function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const result = await loginToBackend(username, password);
+            
+            if (result.success) {
+                Swal.fire('نجاح', 'تم تسجيل الدخول بنجاح', 'success');
+                updateUI();
+            } else {
+                Swal.fire('خطأ', result.message, 'error');
+            }
+        }
+        
+        async function handleLogout() {
+            const result = await logoutFromBackend();
+            if (result.success) {
+                Swal.fire('نجاح', 'تم تسجيل الخروج', 'success');
+                document.getElementById('statusDisplay').innerHTML = '<div class="status-item">الحالة: غير متصل</div>';
+            }
+        }
+        
+        async function handleGetSensors() {
+            const sensors = await getSensorReadings();
+            
+            if (sensors.success) {
+                document.getElementById('sensorDisplay').innerHTML = `
+                    <div class="status-item">رطوبة التربة: ${sensors.soilMoisture}%</div>
+                    <div class="status-item">حساس المطر: ${sensors.rainSensor === 1 ? 'مكتشف' : 'لا توجد أمطار'}</div>
+                    <div class="status-item">الوقت: ${sensors.timestamp}</div>
+                `;
+                Swal.fire('نجاح', 'تم جلب البيانات', 'success');
+            } else {
+                Swal.fire('خطأ', sensors.message, 'error');
+            }
+        }
+        
+        async function handleSimulateESP32() {
+            // محاكاة إرسال بيانات من ESP32
+            const soilMoisture = Math.random() * 100;
+            const rainSensor = Math.random() > 0.7 ? 1 : 0;
+            
+            const response = await fetch('http://localhost:8080/backend/api/updateSensors.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    soil_moisture: soilMoisture.toFixed(1),
+                    rain_sensor: rainSensor
+                })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                Swal.fire('نجاح', `تم إرسال البيانات: ${soilMoisture.toFixed(1)}%`, 'success');
+                await handleGetSensors();
+            }
+        }
+        
+        async function handlePumpControl() {
+            const button = document.getElementById('pumpBtn');
+            const isOn = button.textContent.includes('تشغيل');
+            const status = isOn ? 'ON' : 'OFF';
+            
+            const result = await controlPump(status);
+            
+            if (result.success) {
+                button.textContent = isOn ? 'إيقاف المضخة' : 'تشغيل المضخة';
+                Swal.fire('نجاح', result.message, 'success');
+            } else {
+                Swal.fire('خطأ', result.message, 'error');
+            }
+        }
+        
+        async function handleMotorControl() {
+            const button = document.getElementById('motorBtn');
+            const isOn = button.textContent.includes('تشغيل');
+            const status = isOn ? 'ON' : 'OFF';
+            
+            const result = await controlMotor(status);
+            
+            if (result.success) {
+                button.textContent = isOn ? 'إيقاف المواتير' : 'تشغيل المواتير';
+                Swal.fire('نجاح', result.message, 'success');
+            } else {
+                Swal.fire('خطأ', result.message, 'error');
+            }
+        }
+        
+        async function updateUI() {
+            const status = await getDeviceStatus();
+            
+            if (status.success) {
+                document.getElementById('statusDisplay').innerHTML = `
+                    <div class="status-item">المضخة: ${status.pumpStatus}</div>
+                    <div class="status-item">المواتير: ${status.motorStatus}</div>
+                    <div class="status-item">الحالة: متصل ✅</div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

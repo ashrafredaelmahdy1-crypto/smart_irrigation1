@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enable DEBUG</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;text-align:center;padding:40px}</style>
+</head>
+<body>
+  <h2>تمكين DEBUG</h2>
+  <p>ستتم إعادة التوجيه إلى الصفحة الرئيسية بعد التفعيل.</p>
+  <script>
+    try {
+      localStorage.setItem('DEBUG','true');
+      console.info('DEBUG set to true');
+    } catch(e) {
+      console.error(e);
+    }
+    setTimeout(() => { window.location.href = 'index.html?debug=1'; }, 700);
+  </script>
+</body>
+</html>
